@@ -1,0 +1,19 @@
+/*! Vow · Tailwind CSS theme · Motionmart · © 2026 Motionmart. MIT License. */
+/* Tailwind CSS v4. Import this file once, after Tailwind, in your global CSS:
+ *   @import "tailwindcss";
+ *   @import "./vow.css";
+ * The pack colours become Tailwind colours (bg-vow-accent, text-vow-ink, border-vow-accent/40 ...),
+ * and changing them here recolours every Vow component as well.
+ * Tailwind CSS v3: keep only the :root block with the hex values, and add
+ *   colors: { 'vow-accent': 'var(--vow-accent)', 'vow-ink': 'var(--vow-ink)' } to theme.extend in tailwind.config. */
+@theme {
+  --color-vow-accent: #9c6b8f;
+  --color-vow-ink: #2a1424;
+}
+
+@layer base {
+  :root {
+    --vow-accent: var(--color-vow-accent);
+    --vow-ink: var(--color-vow-ink);
+  }
+}
