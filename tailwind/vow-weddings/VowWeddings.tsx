@@ -1,7 +1,7 @@
 /*! Vow Weddings · Motionmart · Vow pack · © 2026 Motionmart. MIT License. */
 'use client';
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import { accentStyle, createVowWeddings, type VowWeddings as Api, type VowWeddingsOptions } from './vow-weddings';
 
 export type VowWeddingsProps = Partial<VowWeddingsOptions> & {
@@ -20,9 +20,7 @@ export const VowWeddings = forwardRef<Api | null, VowWeddingsProps>(function Vow
   const latest = useRef(options);
   latest.current = options;
   const key = JSON.stringify(options, (_k, v) => (typeof v === 'function' ? undefined : v));
-  useImperativeHandle(ref, () => api.current as Api, [key]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     // callbacks forward to the latest props without re-creating the component
     const opts: Record<string, unknown> = { ...latest.current };
     for (const [k, v] of Object.entries(opts)) {
@@ -31,6 +29,7 @@ export const VowWeddings = forwardRef<Api | null, VowWeddingsProps>(function Vow
     api.current = createVowWeddings(host.current!, opts as unknown as VowWeddingsOptions);
     return () => api.current?.destroy();
   }, [key]);
+  useImperativeHandle(ref, () => api.current as Api, [key]);
 
   return <div ref={host} className={className} style={accent ? (accentStyle(accent) as React.CSSProperties) : undefined} />;
 });
